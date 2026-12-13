@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 64" fill="none" stroke="#353633" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="plane"><path d="M10 11 42 2l30 9-32 10Z" fill="#fbfaf7"/>
+      <path d="m18 9 30 9m-22-11 30 9m-22-12 30 9M18 14l31-10m-23 12 31-9m-23 12 31-10" stroke-width=".65"/>
+    </g>
+  </defs>
+  <use href="#plane" y="39"/><use href="#plane" y="21"/><use href="#plane" y="3"/>
+  <path d="m26 14 8-2 7 2-8 3zm15 18 8-2 7 2-8 3zm-8 20 8-3 7 3-8 2Z" fill="#e35c35" stroke="#c24d29"/>
+  <path d="M75 14h10v36h-9m8-18H71" stroke="#df542f"/>
+  <circle cx="85" cy="32" r="3" fill="#df542f" stroke="none"/>
+</svg>

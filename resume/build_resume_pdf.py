@@ -214,7 +214,7 @@ def build():
     )
     r.y -= 13.2
     r.center(
-        "Search/AI infrastructure engineer building production-scale indexing, hybrid retrieval, and co-first-author LLM/mech interp research.",
+        "Search engineer at DoorDash working on multilingual retrieval and large-scale evaluation with language models.",
         font="AvenirNext",
         size=8.45,
         color=MUTED,
@@ -223,33 +223,32 @@ def build():
 
     r.section("Education")
     for degree, school, gpa, date in [
-        ("M.S. Computer Science", "University of Pennsylvania, Philadelphia", "GPA: 3.80/4.00", "May 2025"),
-        ("B.S. Applied Economics", "Pennsylvania State University, State College", "GPA: 3.86/4.00", "May 2023"),
+        ("M.S. Computer and Information Technology", "University of Pennsylvania", "GPA: 3.80/4.00", "May 2025"),
+        ("B.S. Economics", "Pennsylvania State University", "GPA: 3.86/4.00", "May 2023"),
     ]:
         r.c.setFont("AvenirNext-Bold", 9.1)
         r.c.setFillColor(INK)
         r.c.drawString(LEFT, r.y, degree)
         r.c.setFont("AvenirNext", 9.0)
-        r.c.drawString(LEFT + 139, r.y, school)
+        r.c.drawString(LEFT + 210, r.y, school)
         r.c.drawString(RIGHT - 142, r.y, gpa)
         r.c.drawRightString(RIGHT, r.y, date)
         r.y -= 12.2
 
     r.section("Work Experience")
-    r.role("Software Engineer, Search Infrastructure", "DoorDash", "Aug 2025 - Present", "Seattle, WA")
+    r.role("Software Engineer, Search Platform", "DoorDash", "Aug 2025 - Present", "Seattle, WA")
     for item in [
-        "Owned core components of a **next-generation search ingestion platform**, re-architecting the indexing write path across **~40 production search stacks**, hundreds of sharded indexer instances, billions of indexed documents, and tens of TB of index storage.",
-        "Designed a **streaming incremental-indexing framework** using **Kafka, Iceberg, Spark**, per-namespace watermarks, and exact consumer cutover offsets, sustaining millions of document updates per cycle while preventing missed or double-applied updates.",
-        "Productionized a **Lucene-native hybrid retrieval layer** that fuses **BM25 keyword retrieval** with open-source dense embeddings into a single query plan, consolidating semantic search previously served through a standalone vector retrieval stack.",
-        "Migrated **30+ production stacks** to modular **Jsonnet** configuration, eliminating **~56K lines** of duplicate config and reducing verification time by **~90%**; added pre-deployment validators and **Kyverno guardrails** to prevent capacity regressions.",
+        "Designed and trained **learned sparse retrieval** models for multilingual store search across DoorDash, Wolt, and Deliveroo. Built the data and serving pipelines for daily store encoding and online scoring.",
+        "Moved query encoding to the broker to reduce search latency. Designed and launched an **A/B test** across all three brands and provided sparse retrieval features to the second-stage rankers.",
+        "Built a **Go batch service** for large-scale search evaluation with language models. The service recovers from crashes without resubmitting paid batches.",
+        "Built the **Iceberg** batch pipeline for full index builds and the **Kafka** streaming pipeline for field-level updates. Verified data integrity across pod restarts.",
     ]:
         r.bullet(item)
     r.y -= 6.5
 
-    r.role("Software Engineering Intern", "Penn Medicine TissueLab", "Oct 2024 - May 2025", "Philadelphia, PA")
+    r.role("Student Worker", "University of Pennsylvania", "Oct 2024 - May 2025", "Philadelphia, PA")
     for item in [
-        "Built a **Python/FastAPI ML orchestration platform** for **PyTorch-based medical-imaging workflows**, enabling natural-language-driven segmentation and classification tasks.",
-        "Implemented an event-driven **DAG workflow engine** for async task execution, processing **10K+ pathology images daily** and streaming **12M+ imaging events** through WebSockets.",
+        "Built an asynchronous **Python and FastAPI** workflow engine that runs PyTorch models for segmentation and classification on **10,000+ pathology images a day**.",
     ]:
         r.bullet(item)
     r.y -= 6.5
@@ -281,7 +280,7 @@ def build():
     r.paper(
         "Do Value Vectors in Deep Layers Need Context from the Residual Stream?",
         "EMNLP 2026, Main Conference",
-        "https://arxiv.org/abs/2606.02780",
+        "https://aclanthology.org/2026.emnlp-main.1784/",
         [
             "Co-first author; co-developed the central research hypothesis that late-layer Transformer value vectors may encode **context-free token information**, challenging the assumption that deep-layer attention values require residual-stream context.",
             "Co-designed controlled architecture experiments and ablations across **135M/780M models** and **21 benchmarks**; proposed **Bank of Values**, a learned value-vector table that removes the **V-cache** while preserving downstream quality.",
@@ -289,7 +288,7 @@ def build():
     )
     r.paper(
         "Vision Language Models Cannot Plan, but Can They Formalize?",
-        "WMEAI @ ECCV 2026, Oral",
+        "WMEAI @ ECCV 2026, Best Paper Award",
         "https://arxiv.org/abs/2509.21576",
         [
             "Co-designed experiments testing whether **VLMs** can translate visual planning tasks into solver-executable **PDDL problem files**, separating perception, formalization, and planning ability.",
@@ -298,16 +297,23 @@ def build():
     )
     r.paper(
         "A co-evolving agentic AI system for medical imaging analysis",
-        "Under review",
+        "Nature, accepted",
         "https://arxiv.org/abs/2509.20279",
         [
             "Co-developed agentic medical-imaging workflows for **tool selection, planning, knowledge updates**, and human-in-the-loop co-evolution.",
         ],
     )
 
+    r.paper(
+        "Late Attention Layers Alone Can Copy Entity Tokens, but Not Without Attending to Their Context",
+        "arXiv, co-first author",
+        "https://arxiv.org/abs/2609.35663",
+        [],
+    )
+
     r.section("Skills")
     for skill_line in [
-        "**Languages:** Python, Kotlin, Java, C++, JavaScript",
+        "**Languages:** Python, Go, Kotlin, Java, C++, JavaScript",
         "**ML/AI:** PyTorch, vLLM, Transformers, RL, LLM evaluation, mechanistic interpretability",
         "**Search/Data Infra:** Lucene, Kafka, Spark, Iceberg, Delta Lake, Redis, FastAPI",
         "**Systems/Cloud:** Docker, Kubernetes, AWS, Spring Boot",
