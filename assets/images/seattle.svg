@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 264" fill="none" stroke="#39536e" stroke-linejoin="round" stroke-linecap="round">
+  <title>Seattle across Elliott Bay</title>
+  <defs>
+    <pattern id="etch" patternUnits="userSpaceOnUse" width="3.6" height="5" patternTransform="rotate(32)">
+      <path d="M1 0v5" stroke-width=".85"/>
+    </pattern>
+    <pattern id="glass" patternUnits="userSpaceOnUse" width="4.3" height="5">
+      <path d="M1 0v3M3 0v3" stroke-width=".9"/>
+    </pattern>
+    <pattern id="floor" patternUnits="userSpaceOnUse" width="6" height="4">
+      <path d="M0 1h6" stroke-width="1.3"/>
+    </pattern>
+    <path id="fir" fill="#39536e" stroke-width=".6" d="M0 0l-1 11-3 4 3-1-2 5-3 4 4-1-3 6-4 3 6-2-3 6-6 5 8-3-2 5-7 6 5-1-8 9 9-4-11 12 8-2-4 6 11-4 2 14h2l1-14 12 4-4-5 8 2-10-12 7 3-9-11 6 3-9-13 8 5-8-12 4 1-6-10 3 1-4-8z"/>
+    <path id="gull" d="M0 0q6-1 9 4 2-6 10-7-7 2-10 9Q6 2 0 0Z" fill="#39536e" stroke="none"/>
+    <g id="block">
+      <path d="M0 0v-37l11-3 5 3V0" fill="#ffffff"/>
+      <path d="M0 0v-37l11-3V0" fill="url(#glass)"/>
+      <path d="M11 0v-40l5 3V0" fill="url(#etch)"/>
+    </g>
+  </defs>
+
+  <circle cx="330" cy="68" r="35" fill="#e35c35" stroke="none"/>
+  <g stroke-width=".75" opacity=".68">
+    <path d="M26 118h64m-39-4h52m-33-4h5M181 76h23m-15-5h49m138-32h37m-24 4h39m-28 3h6m55 48h34m-46 4h32M95 83h9"/>
+  </g>
+  <use href="#gull" transform="translate(207 39) rotate(-7) scale(.85)"/>
+  <use href="#gull" transform="translate(231 52) rotate(13) scale(.58)"/>
+  <use href="#gull" transform="translate(239 32) rotate(-6) scale(.48)"/>
+
+  <!-- Rainier and the foothills -->
+  <g stroke-width="1.1">
+    <path d="M226 172l35-16 17-4 10-7 13-3 26-14 10-2 10-8 8-1 23-18 8-2 9-10 7-4 7 1 6-2 7 3 7 8 10 4 14 17 8 2 8 7 7 2 14 11 18 7 19 10 17 4"/>
+    <path d="M282 164l45-28 10-1 8-9 9-1 15-12 8-4 5-6 6-3 13-15-9 14-6 11-1-4-8 10-19 19 4-10-14 10-10 11-7-1-13 9-7-1zM389 123l19-37-4 22 4 6-5-2-1-10-8 17-14 14zM416 84l10 14 2 12 9 9-7-4 4 11-11-14-1-10-7-10-4 4zM430 95l9 4 13 17 8 3 21 18-12-5-9-8-3 2-11-6 9 14-13-11z" fill="url(#etch)" stroke-width=".65"/>
+    <path d="M352 145l20-15 5-8m-9 22 13-9 12-8 6-10m-6 25 9-17 4-5 5-15 2 15 9 14m-1-16 5 8 19 15m34-2 9 5 5-1 15 7m-86-59 11 13 6 2m-84 13-14 13-6-2-7 8-9 3m63-39-12 7-5 6" stroke-width=".8"/>
+    <path d="M289 179l34-19 10 1 9-8 12 1 16-8 19 3 16-8 13 1 9-5 15 3 8-3 19 10 12-1 9 5 15 1 24 10 18 2" fill="url(#etch)" opacity=".55"/>
+    <path d="M313 189l33-12 17 2 17-6 10 1 21-12 16-1 19-9 21 5 13-1 16 7 11-1 16 6 22 3" fill="url(#etch)"/>
+    <path d="M382 187l39-10 23 1 21-8 13 1 11-3 15 6 12-1 20 7" fill="url(#floor)" opacity=".75"/>
+  </g>
+
+  <!-- Downtown -->
+  <g stroke-width="1.1">
+    <use href="#block" x="98" y="192"/><use href="#block" x="164" y="186"/>
+    <use href="#block" x="181" y="176"/><use href="#block" x="201" y="163"/>
+    <use href="#block" x="228" y="145"/><use href="#block" x="264" y="158"/>
+    <use href="#block" x="303" y="183"/><use href="#block" x="317" y="169"/>
+    <path fill="#ffffff" d="M153 192v-30h10v-11h14v22h11v-29h21v48m8 0v-78l9-9 8 8v79m12 0V93h9v-8h11v12h5v95m11 0v-61h17v61m-2 0v-43h15v43m24 0v-40l6-3 4-12 4 12 6 3v40"/>
+    <path fill="url(#floor)" d="M162 192v-39h12v39m44 0v-76h15v76m47 0v-60h18v60m42 0v-39h15v39"/>
+    <path fill="url(#glass)" d="M187 192v-47h20v47m38 0V95h12v97m39 0v-42h13v42"/>
+    <path fill="#39536e" d="M257 86h4v106h-4zm7 13h5v93h-5zm-64 45h4v36h-4zm30-31h3v67h-3zm55 19h3v40h-3z"/>
+    <path d="M149 189v-17h13v13h15v-16h18v-12l10-3 10 3v18h16v-18h12v-12h13v19h13v-8h18v18h14v-9h19v14h9v-17h13v11h12v15" fill="#ffffff"/>
+    <path fill="url(#glass)" d="M165 190v-9h19v-10h19v-14h8v33m10 0v-13h16v-18h11v-12h8v43m11 0v-26h13v26m28 0v-23h8v23m14 0v-26h8v26"/>
+    <path d="M240 145v-8m-24-18h20m52 4v7m25 27v12m30-25v-10m-118-26v-7m-27 38v-8"/>
+  </g>
+  <!-- Space Needle -->
+  <g transform="translate(135 0)">
+    <path fill="#ffffff" d="M-16 193Q2 129-12 72H12Q-2 126 16 193h-4Q-1 137 0 123q2 15-12 70Z" stroke-width="1.6"/>
+    <path d="M0 16v37m-1-21 1 17 1-17m-2 13-2 13h6L1 45m-9 30q11 52-4 114M8 75q-11 52 4 114M0 77v47" stroke-width="1.4"/>
+    <path d="M-11 60l3-6H8l3 6 17 6-8 2-4 6-7 3H-9l-7-3-4-6-8-2Z" fill="#ffffff" stroke-width="1.6"/>
+    <path d="M-21 68h42l-4 5h-34Z" fill="url(#glass)"/>
+    <path d="M-13 60h26M-26 66h52m-42 7h32m-24 5H8m-14 64H6m-13 2H7m-9-32v43m4-43v43" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(374 169)" stroke-width=".95">
+    <circle r="21"/><circle r="18"/><circle r="20" stroke-width="2.8" stroke-dasharray="1 4.24"/>
+    <path d="M0-18v36m-18-18h36m-31-13 26 26m0-26-26 26m-3-22 32 18m-32 0 32-18m-25-7 18 32m-18 0L9-16M-7 23 0-1l7 24"/>
+  </g>
+  <path d="M30 191l28-12 23 4 7-2 15 4 9-5 10 6 20-1 12 4 21-2 13-4 26 5 11-3 11 1 20-4 18 5 19-6 13 4 12-2 9 4 9-3 12 2 20 2 10-2 9 2 16-6 16 3 12-1 14 2 15-5 16 2 32-2 22 7-95 4H30Z" fill="url(#etch)"/>
+  <g>
+    <use href="#fir" transform="translate(42 120) scale(.98)"/>
+    <use href="#fir" transform="translate(58 94) scale(1.27)"/>
+    <use href="#fir" transform="translate(76 132) scale(.84)"/>
+    <use href="#fir" transform="translate(24 151) scale(.55)"/>
+    <use href="#fir" transform="translate(89 142) scale(.67)"/>
+    <use href="#fir" transform="translate(112 158) scale(.43)"/>
+    <use href="#fir" transform="translate(476 152) scale(.46)"/>
+    <use href="#fir" transform="translate(486 143) scale(.58)"/>
+    <use href="#fir" transform="translate(500 125) scale(.91)"/>
+    <use href="#fir" transform="translate(513 142) scale(.65)"/>
+    <use href="#fir" transform="translate(526 159) scale(.43)"/>
+  </g>
+  <path d="M8 194h536m-520 3h100m11 0h184m56 0h101m18 0h39M47 201h44m8 0h53m14-1h61m5 1h47m20 0h10m14 0h36m15 0h21m46 0h20m18 0h35" stroke-width="1.4"/>
+  <path d="M24 206h73m28 0h20m26-2h9m28 1h99m24 1h16m-97 5h20m8 1h29m14-2h66m-339 2h17m13 0h45m8-1h28m19-2h52m126 10h29m67-14h56m-26 6h13m-373 7h32m-25 4h9m68-7h44m12 3h43m-92 5h25m2 6h17m-9 7h30m-130-9h20m-16 8h9m-67-16h23m232 8h19m42-5h67m-57 6h39m-23 4h12m18-17h24m-91 21h17m-133 9h22m36-26h7"/>
+  <path d="M411 213v-42l-18 41Z" fill="#ffffff" stroke-width="1.3"/>
+  <path d="M414 181v31h12Z" fill="#e35c35" stroke="none"/>
+  <path d="M389 215h41l-7 5h-28Z" fill="#39536e"/>
+</svg>

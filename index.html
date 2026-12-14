@@ -3,252 +3,175 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Yuchen Liu</title>
-    <meta
-      name="description"
-      content="Yuchen Liu builds production-scale search and AI infrastructure, hybrid retrieval systems, and research-grade LLM tooling."
-    >
-    <link rel="stylesheet" href="styles.css">
+    <title>Yuchen Liu — Search &amp; AI Research</title>
+    <meta name="description" content="Yuchen Liu is a software engineer at DoorDash in Seattle. Research on transformer attention, language models, and medical imaging, plus open-source projects.">
+    <link rel="canonical" href="https://upcccccc.github.io/">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="color-scheme" content="light">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script defer src="script.js?v=2"></script>
   </head>
-  <body>
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Yuchen Liu home">Yuchen Liu</a>
-      <nav class="top-nav" aria-label="Primary navigation">
-        <a href="#work">Projects</a>
-        <a href="#experience">Experience</a>
+  <body id="top">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M10 7v6m-3-3h6M15 15l6 6"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v7"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.17c-3.25.71-3.94-1.39-3.94-1.39-.53-1.35-1.3-1.71-1.3-1.71-1.07-.74.08-.72.08-.72 1.18.08 1.8 1.2 1.8 1.2 1.06 1.8 2.76 1.28 3.43.98.1-.77.41-1.28.75-1.58-2.6-.3-5.33-1.3-5.33-5.78 0-1.28.46-2.32 1.2-3.14-.12-.29-.52-1.48.12-3.1 0 0 .98-.31 3.2 1.2a11.22 11.22 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.62.24 2.81.12 3.1.75.82 1.2 1.86 1.2 3.14 0 4.49-2.74 5.48-5.34 5.78.42.36.8 1.07.8 2.16v3.23c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1.5h18q1.5 0 1.5 1.5v18q0 1.5-1.5 1.5H3q-1.5 0-1.5-1.5V3q0-1.5 1.5-1.5Zm1.9 8.1h3v9.7h-3zm1.5-4.9a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm4 4.9h2.9V11c.5-.9 1.5-1.7 3-1.7 3.2 0 3.7 2.1 3.7 4.8v5.2h-3v-4.7c0-1.1 0-2.6-1.6-2.6-1.7 0-2 1.2-2 2.5v4.8h-3Z"/>
+      </symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="M3 3h4.7L21 21h-4.7ZM20.2 3l-6.9 8m-2.6 2L3.5 21" stroke-linejoin="miter"/></symbol>
+    </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="#top" class="brand" aria-label="Yuchen Liu home"><img src="assets/mark.svg" width="49" height="39" alt=""></a>
+      <nav class="sections" aria-label="Sections">
         <a href="#research">Research</a>
-        <a href="#open-source">AI systems</a>
-        <a href="resume/">Resume</a>
-        <a href="https://github.com/Upcccccc">GitHub</a>
+        <a href="#experience">Experience</a>
+        <a href="#open-source">Open source</a>
+      </nav>
+      <nav class="profiles" aria-label="Profiles and contact">
+        <a href="mailto:yql6113@gmail.com" aria-label="Email Yuchen" title="yql6113@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+        <a href="https://github.com/Upcccccc" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+        <a href="https://x.com/YuchenL52766559" aria-label="X (Twitter)" title="X (Twitter)"><svg aria-hidden="true"><use href="#x"/></svg></a>
+        <a href="https://www.linkedin.com/in/liuyuche/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+        <a class="scholar" href="https://scholar.google.com/citations?user=WzaXbdsAAAAJ&amp;hl=zh-CN" aria-label="Google Scholar" title="Google Scholar"><svg aria-hidden="true"><use href="#cap"/></svg><span>Scholar</span></a>
+        <a class="resume" href="resume/yuchen-liu-resume.pdf">Résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </nav>
     </header>
 
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Search / AI infrastructure engineer</p>
-          <h1 id="hero-title">
-            I build production-scale search and AI infrastructure for model
-            research: streaming indexing, hybrid retrieval, and reproducible
-            LLM/RL tooling.
-          </h1>
-          <p class="hero-text">
-            My work sits between research and production systems: company-scale
-            indexing and retrieval infrastructure, nanoRL for hackable RL
-            experiments, and co-first-author research on LLM architecture and
-            mechanistic interpretability.
-          </p>
-          <div class="hero-links" aria-label="Profile links">
-            <a href="https://github.com/Upcccccc">GitHub</a>
-            <a href="https://x.com/YuchenL52766559">X</a>
-            <a href="https://www.linkedin.com/in/liuyuche/">LinkedIn</a>
-            <a href="resume/">Resume</a>
+    <main id="main">
+      <div class="intro">
+        <div>
+          <h1>Yuchen Liu</h1>
+          <p>I build multilingual search at <strong>DoorDash</strong> in Seattle. <br>I study how transformers use attention.</p>
+        </div>
+        <img class="skyline" alt="" src="assets/images/seattle.svg?v=2" width="560" height="264">
+      </div>
+
+      <section id="research" aria-labelledby="research-title">
+        <div class="section-head">
+          <h2 id="research-title">Research</h2>
+          <div class="filters" role="group" aria-label="Filter research" hidden>
+            <button type="button" data-show="all" aria-pressed="true">All</button>
+            <button type="button" data-show="paper" aria-pressed="false">Papers</button>
+            <button type="button" data-show="post" aria-pressed="false">Blog posts</button>
           </div>
         </div>
-
-        <div class="fit-panel" aria-label="Selected alignment">
-          <div class="fit-row">
-            <span class="fit-kicker">01 · nanoRL</span>
-            <strong>Open-source RL training framework for objectives, rollouts, vLLM-backed serving, and reproducible experiments.</strong>
-          </div>
-          <div class="fit-row">
-            <span class="fit-kicker">02 · Search infra</span>
-            <strong>Streaming indexing and Lucene-native hybrid retrieval systems with Spark, Kafka, Iceberg, and dense embeddings.</strong>
-          </div>
-          <div class="fit-row">
-            <span class="fit-kicker">03 · Research systems</span>
-            <strong>LLM mechanisms, VLM formalization, and agentic medical imaging work grounded in experiments and runnable tooling.</strong>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <p class="eyebrow">Selected work</p>
-          <h2 id="work-title">Selected AI systems projects</h2>
-        </div>
-
-        <div class="feature-grid">
-          <a class="feature-card primary" href="https://github.com/RiddleHe/nanochat">
-            <span class="card-index">01</span>
-            <h3>nanoRL</h3>
-            <p>
-              Led an open-source RL training framework inside nanochat for
-              objective design, rollout experiments, reproducible ablations, and
-              vLLM-backed inference serving.
-            </p>
-            <ul class="tag-list" aria-label="nanoRL keywords">
-              <li>RL training</li>
-              <li>vLLM</li>
-              <li>Rollouts</li>
-              <li>Reproducibility</li>
-            </ul>
-          </a>
-
-          <a class="feature-card" href="#experience">
-            <span class="card-index">02</span>
-            <h3>Search and data infrastructure</h3>
-            <p>
-              Built production indexing and hybrid retrieval infrastructure with
-              Kafka, Spark, Iceberg, Lucene, BM25 retrieval, and dense embeddings.
-            </p>
-            <ul class="tag-list" aria-label="Data infrastructure keywords">
-              <li>Spark</li>
-              <li>Kafka</li>
-              <li>Iceberg</li>
-              <li>Search</li>
-            </ul>
-          </a>
-
-          <a class="feature-card" href="#research">
-            <span class="card-index">03</span>
-            <h3>Research-grade model systems</h3>
-            <p>
-              Co-authored LLM architecture, VLM formalization, and agentic medical
-              imaging work, with an emphasis on mechanisms, ablations, and tooling.
-            </p>
-            <ul class="tag-list" aria-label="Research keywords">
-              <li>LLMs</li>
-              <li>VLMs</li>
-              <li>Planning</li>
-              <li>Medical AI</li>
-            </ul>
-          </a>
-        </div>
-      </section>
-
-      <section class="section split-section" id="experience" aria-labelledby="experience-title">
-        <div class="section-heading sticky-heading">
-          <p class="eyebrow">Experience</p>
-          <h2 id="experience-title">Production systems with research taste</h2>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item">
-            <div>
-              <h3>Software Engineer, Search Infrastructure</h3>
-              <p>DoorDash · Aug 2025 - Present</p>
-            </div>
-            <p>
-              Owned core components of a next-generation search ingestion
-              platform, re-architecting indexing write paths across production
-              search stacks, sharded indexers, large document corpora, and tens
-              of TB of index storage.
-            </p>
-            <p>
-              Designed streaming incremental indexing with Kafka, Iceberg, Spark,
-              watermarks, and exact cutover offsets; productionized Lucene-native
-              hybrid retrieval that fuses BM25 with dense embeddings.
-            </p>
-          </article>
-
-          <article class="timeline-item">
-            <div>
-              <h3>Software Engineering Intern</h3>
-              <p>Penn Medicine TissueLab · Oct 2024 - May 2025</p>
-            </div>
-            <p>
-              Developed a FastAPI/PyTorch microservice platform and event-driven
-              DAG workflow engine for medical image analysis, supporting natural
-              language-driven orchestration over PyTorch-based segmentation and
-              classification tools.
-            </p>
-          </article>
-
-          <article class="timeline-item">
-            <div>
-              <h3>Software Engineering Intern</h3>
-              <p>Information Technology of CAS · Apr 2024 - Aug 2024</p>
-            </div>
-            <p>
-              Designed Kafka and Redis-backed event streaming services for IoT
-              monitoring, reducing p95 API latency from 2s to 200ms while scaling
-              distributed Spring Boot services.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="research" aria-labelledby="research-title">
-        <div class="section-heading">
-          <p class="eyebrow">Research</p>
-          <h2 id="research-title">Papers that inform the systems work</h2>
-        </div>
-
-        <div class="paper-grid">
-          <a class="paper-card" href="https://arxiv.org/abs/2606.02780">
-            <img src="assets/images/bank-of-values.png" alt="Bank of Values architecture figure">
-            <div class="paper-body">
-              <p class="paper-meta">EMNLP 2026 · Main Conference</p>
-              <h3>Do Value Vectors in Deep Layers Need Context from the Residual Stream?</h3>
-              <p>
-                Accepted as a Main Conference paper. Co-develops the hypothesis
-                that late-layer value vectors can
-                encode context-free token information, with controlled
-                architecture ablations across 21 benchmarks.
-              </p>
-            </div>
-          </a>
-
-          <a class="paper-card" href="https://arxiv.org/abs/2509.21576">
-            <img src="assets/images/vlm-formalize.png" alt="Vision-PDDL planning task pipeline">
-            <div class="paper-body">
-              <p class="paper-meta">WMEAI @ ECCV 2026 · Oral</p>
-              <h3>Vision Language Models Cannot Plan, but Can They Formalize?</h3>
-              <p>
-                Accepted as an oral presentation. Studies whether VLMs can turn visual observations and natural
-                language goals into solver-executable PDDL problem files, with
-                formalization and solver-based correctness checks.
-              </p>
-            </div>
-          </a>
-
-          <a class="paper-card" href="https://arxiv.org/abs/2509.20279">
-            <img src="assets/images/tissuelab-agentic.png" alt="Agentic medical imaging workflow diagram">
-            <div class="paper-body">
-              <p class="paper-meta">Nature · Under review</p>
+        <div class="featured" data-kind="paper">
+          <article>
+            <a class="paper" href="https://arxiv.org/abs/2509.20279">
+              <p class="venue"><strong>Nature</strong> · Accepted <svg aria-hidden="true"><use href="#arrow"/></svg></p>
               <h3>A co-evolving agentic AI system for medical imaging analysis</h3>
-              <p>
-                Co-develops agentic medical-imaging workflows for tool selection,
-                planning, knowledge updates, and human-in-the-loop co-evolution.
-              </p>
-            </div>
-          </a>
+            </a>
+            <a class="figure" href="assets/images/tissuelab-agentic.png" aria-label="Enlarge the TissueLab workflow figure">
+              <img src="assets/images/tissuelab-agentic.png" alt="TissueLab plans an analysis, selects imaging tools and incorporates feedback." width="1400" height="900">
+              <svg aria-hidden="true"><use href="#zoom"/></svg>
+            </a>
+            <p>TissueLab turns a clinician’s question into an image analysis workflow and uses feedback to improve future analyses.</p>
+          </article>
+          <article>
+            <a class="paper" href="https://aclanthology.org/2026.emnlp-main.1784/">
+              <p class="venue"><strong>EMNLP 2026</strong> · Main conference · Co-first author <svg aria-hidden="true"><use href="#arrow"/></svg></p>
+              <h3>Do Value Vectors in Deep Layers Need Context from the Residual Stream?</h3>
+            </a>
+            <a class="figure" href="assets/images/bank-of-values.png" aria-label="Enlarge the Bank of Values figure">
+              <img src="assets/images/bank-of-values.png" alt="Standard attention, SVFormer and Bank of Values architectures side by side." width="1400" height="900">
+              <svg aria-hidden="true"><use href="#zoom"/></svg>
+            </a>
+            <p>In the final third of a transformer, we can look up value vectors by token ID and skip the value cache.</p>
+          </article>
         </div>
+        <ul class="more">
+          <li data-kind="paper">
+            <a href="https://arxiv.org/abs/2509.21576">
+              <div>
+                <p>WMEAI Workshop at ECCV 2026 · <strong>Best Paper Award</strong></p>
+                <h3>Vision Language Models Cannot Plan, but Can They Formalize?</h3>
+              </div>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </li>
+          <li data-kind="paper">
+            <a href="https://arxiv.org/abs/2609.35663">
+              <div>
+                <p>arXiv preprint · 2026 · Co-first author</p>
+                <h3>Late Attention Layers Alone Can Copy Entity Tokens, but Not Without Attending to Their Context</h3>
+              </div>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </li>
+          <li data-kind="post">
+            <a href="https://riddlehe.github.io/blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html">
+              <div>
+                <p>Blog post · December 2026</p>
+                <h3>Full Attention Layers Can Use a Single Head</h3>
+              </div>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </li>
+          <li data-kind="post">
+            <a href="https://riddlehe.github.io/blog/the-remaining-mysteries-of-attention-sinks.html">
+              <div>
+                <p>Blog post · April 2026</p>
+                <h3>The Remaining Mysteries of Attention Sinks</h3>
+              </div>
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </li>
+        </ul>
       </section>
 
-      <section class="section" id="open-source" aria-labelledby="oss-title">
-        <div class="section-heading">
-          <p class="eyebrow">AI systems projects</p>
-          <h2 id="oss-title">Small stacks for serious experiments</h2>
+      <dialog aria-labelledby="figure-title">
+        <div class="dialog-head">
+          <h3 id="figure-title"></h3>
+          <form method="dialog"><button type="submit" aria-label="Close figure" autofocus>×</button></form>
         </div>
+        <img alt="">
+        <a>Read paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </dialog>
 
-        <div class="repo-list">
-          <a class="repo-row" href="https://github.com/RiddleHe/nanochat">
-            <span>nanoRL</span>
-            <p>RL training framework for objective design, rollout experiments, reproducible ablations, and vLLM-backed serving.</p>
-          </a>
-          <a class="repo-row" href="https://github.com/RiddleHe/nanochat">
-            <span>nanochat</span>
-            <p>Hackable pretraining and chat stack for architecture ablations and reproducible model experiments.</p>
-          </a>
-          <a class="repo-row" href="https://github.com/RiddleHe/llm-interp">
-            <span>llm-interp</span>
-            <p>Lightweight interpretability scripts for model circuit research and reproducible LLM behavior studies.</p>
-          </a>
-        </div>
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <details open>
+          <summary><span>DoorDash</span><span>Software Engineer, Search Platform</span><span class="dates"><time datetime="2025-08">Aug 2025</time> – Present</span></summary>
+          <p>I trained models for store search across DoorDash, Wolt, and Deliveroo. I also built a Go service that uses language models to evaluate search results at scale.</p>
+        </details>
+        <details>
+          <summary><span>University of Pennsylvania</span><span>Student Worker</span><span class="dates"><time datetime="2024-10">Oct 2024</time> – <time datetime="2025-05">May 2025</time></span></summary>
+          <p>I built a workflow engine in Python and FastAPI that runs PyTorch models to segment and classify more than 10,000 pathology images a day.</p>
+        </details>
+      </section>
+
+      <section id="open-source" aria-labelledby="projects-title">
+        <h2 id="projects-title">Open source</h2>
+        <ul class="repos">
+          <li><a href="https://github.com/RiddleHe/nanochat">
+            <h3>nanochat</h3><p>Train language models and compare architectures on a fixed compute budget.</p>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a></li>
+          <li><a href="https://github.com/RiddleHe/nanochat/tree/master/nanorl">
+            <h3>nanoRL</h3><p>Run reinforcement learning experiments with vLLM inside nanochat.</p>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a></li>
+          <li><a href="https://github.com/RiddleHe/llm-interp">
+            <h3>llm-interp</h3><p>Study attention sinks and reproduce changes in model outputs across runs.</p>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a></li>
+        </ul>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>Yuchen Liu</p>
-      <div>
-        <a href="mailto:yql6113@gmail.com">Email</a>
-        <a href="https://github.com/Upcccccc">GitHub</a>
-        <a href="https://www.linkedin.com/in/liuyuche/">LinkedIn</a>
-      </div>
+    <footer>
+      <a href="mailto:yql6113@gmail.com">yql6113@gmail.com</a>
+      <a href="#top">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a>
     </footer>
-
-    <script src="script.js"></script>
   </body>
 </html>
