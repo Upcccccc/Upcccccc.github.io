@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 64" fill="none" stroke="#353633" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
-  <defs>
-    <g id="cube"><path d="m0 0 14-7 14 7v16l-14 7-14-7Z" fill="#fbfaf7"/><path d="m0 0 14 7 14-7-14 7v16"/><path d="m14 7 14-7v16l-14 7Z" fill="#343632" opacity=".14"/></g>
-  </defs>
-  <use href="#cube" x="17" y="29"/><use href="#cube" x="45" y="29"/><use href="#cube" x="31" y="36"/>
-  <use href="#cube" x="45" y="13"/>
-  <path d="m45 13 14-7 14 7-14 7Z" fill="#e35c35"/>
-  <path d="M14 21Q12 6 34 8m-4-4 4 4-5 3m51 15q11 9-4 19m6 0h-6l1-6" stroke="#dd512a"/>
-</svg>

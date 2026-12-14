@@ -9,19 +9,15 @@
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <script>
-      try {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
-    <link rel="stylesheet" href="styles.css">
-    <script defer src="script.js"></script>
+    <meta name="color-scheme" content="light">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script defer src="script.js?v=2"></script>
   </head>
   <body id="top">
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
       <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M10 7v6m-3-3h6M15 15l6 6"/></symbol>
       <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
       <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v7"/></symbol>
       <symbol id="github" viewBox="0 0 24 24">
@@ -48,12 +44,6 @@
         <a href="https://www.linkedin.com/in/liuyuche/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
         <a class="scholar" href="https://scholar.google.com/citations?user=WzaXbdsAAAAJ&amp;hl=zh-CN" aria-label="Google Scholar" title="Google Scholar"><svg aria-hidden="true"><use href="#cap"/></svg><span>Scholar</span></a>
         <a class="resume" href="resume/yuchen-liu-resume.pdf">Résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path class="moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14Z"/>
-            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
-          </svg>
-        </button>
       </nav>
     </header>
 
@@ -61,13 +51,9 @@
       <div class="intro">
         <div>
           <h1>Yuchen Liu</h1>
-          <p>I build multilingual search at <strong>DoorDash</strong> and study how language models use attention.</p>
-          <div class="location">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
-            Seattle, WA
-          </div>
+          <p>I build multilingual search at <strong>DoorDash</strong> in Seattle. <br>I study how transformers use attention.</p>
         </div>
-        <img class="skyline" alt="" src="assets/images/seattle.svg" width="560" height="264">
+        <img class="skyline" alt="" src="assets/images/seattle.svg?v=2" width="560" height="264">
       </div>
 
       <section id="research" aria-labelledby="research-title">
@@ -79,69 +65,78 @@
             <button type="button" data-show="post" aria-pressed="false">Blog posts</button>
           </div>
         </div>
-        <ul class="papers">
-          <li data-kind="paper">
-            <a href="https://arxiv.org/abs/2509.20279">
-              <img alt="" src="assets/images/imaging.svg" width="104" height="64">
-              <div>
-                <h3>A co-evolving agentic AI system for medical imaging analysis</h3>
-                <p><strong>Nature</strong> · Accepted</p>
-              </div>
-              <svg aria-hidden="true"><use href="#arrow"/></svg>
+        <div class="featured" data-kind="paper">
+          <article>
+            <a class="paper" href="https://arxiv.org/abs/2509.20279">
+              <p class="venue"><strong>Nature</strong> · Accepted <svg aria-hidden="true"><use href="#arrow"/></svg></p>
+              <h3>A co-evolving agentic AI system for medical imaging analysis</h3>
             </a>
-          </li>
-          <li data-kind="paper">
-            <a href="https://aclanthology.org/2026.emnlp-main.1784/">
-              <img alt="" src="assets/images/values.svg" width="104" height="64">
-              <div>
-                <h3>Do Value Vectors in Deep Layers Need Context from the Residual Stream?</h3>
-                <p>EMNLP 2026 · Main conference · Co-first author</p>
-              </div>
-              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            <a class="figure" href="assets/images/tissuelab-agentic.png" aria-label="Enlarge the TissueLab workflow figure">
+              <img src="assets/images/tissuelab-agentic.png" alt="TissueLab plans an analysis, selects imaging tools and incorporates feedback." width="1400" height="900">
+              <svg aria-hidden="true"><use href="#zoom"/></svg>
             </a>
-          </li>
+            <p>TissueLab turns a clinician’s question into an image analysis workflow and uses feedback to improve future analyses.</p>
+          </article>
+          <article>
+            <a class="paper" href="https://aclanthology.org/2026.emnlp-main.1784/">
+              <p class="venue"><strong>EMNLP 2026</strong> · Main conference · Co-first author <svg aria-hidden="true"><use href="#arrow"/></svg></p>
+              <h3>Do Value Vectors in Deep Layers Need Context from the Residual Stream?</h3>
+            </a>
+            <a class="figure" href="assets/images/bank-of-values.png" aria-label="Enlarge the Bank of Values figure">
+              <img src="assets/images/bank-of-values.png" alt="Standard attention, SVFormer and Bank of Values architectures side by side." width="1400" height="900">
+              <svg aria-hidden="true"><use href="#zoom"/></svg>
+            </a>
+            <p>In the final third of a transformer, we can look up value vectors by token ID and skip the value cache.</p>
+          </article>
+        </div>
+        <ul class="more">
           <li data-kind="paper">
             <a href="https://arxiv.org/abs/2509.21576">
-              <img alt="" src="assets/images/planning.svg" width="104" height="64">
               <div>
-                <h3>Vision Language Models Cannot Plan, but Can They Formalize?</h3>
                 <p>WMEAI Workshop at ECCV 2026 · <strong>Best Paper Award</strong></p>
+                <h3>Vision Language Models Cannot Plan, but Can They Formalize?</h3>
               </div>
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </a>
           </li>
           <li data-kind="paper">
             <a href="https://arxiv.org/abs/2609.35663">
-              <img alt="" src="assets/images/copying.svg" width="104" height="64">
               <div>
-                <h3>Late Attention Layers Alone Can Copy Entity Tokens, but Not Without Attending to Their Context</h3>
                 <p>arXiv preprint · 2026 · Co-first author</p>
+                <h3>Late Attention Layers Alone Can Copy Entity Tokens, but Not Without Attending to Their Context</h3>
               </div>
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </a>
           </li>
           <li data-kind="post">
             <a href="https://riddlehe.github.io/blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html">
-              <img alt="" src="assets/images/head.svg" width="104" height="64">
               <div>
-                <h3>Full Attention Layers Can Use a Single Head</h3>
                 <p>Blog post · December 2026</p>
+                <h3>Full Attention Layers Can Use a Single Head</h3>
               </div>
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </a>
           </li>
           <li data-kind="post">
             <a href="https://riddlehe.github.io/blog/the-remaining-mysteries-of-attention-sinks.html">
-              <img alt="" src="assets/images/sinks.svg" width="104" height="64">
               <div>
-                <h3>The Remaining Mysteries of Attention Sinks</h3>
                 <p>Blog post · April 2026</p>
+                <h3>The Remaining Mysteries of Attention Sinks</h3>
               </div>
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </a>
           </li>
         </ul>
       </section>
+
+      <dialog aria-labelledby="figure-title">
+        <div class="dialog-head">
+          <h3 id="figure-title"></h3>
+          <form method="dialog"><button type="submit" aria-label="Close figure" autofocus>×</button></form>
+        </div>
+        <img alt="">
+        <a>Read paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </dialog>
 
       <section id="experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
