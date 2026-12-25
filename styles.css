@@ -255,3 +255,11 @@ dialog a { display: inline-flex; align-items: center; gap: 6px; color: var(--blu
   .filters { gap: 10px; }
   .venue { font-size: 12px; }
 }
+
+.sections [aria-current="page"] { color: var(--blue); text-decoration: underline; text-underline-offset: .38em; }
+@media (min-width: 771px) and (max-width: 990px) {
+  .sections { gap: 13px; }
+  header { gap: 15px; }
+  .scholar span { display: none; }
+}
+@media (max-width: 380px) { .sections { font-size: 12px; } }

@@ -1,0 +1,60 @@
+Validation sample,Training run,Evaluation rule,Layers per pass,Full attention calls,Middle multiplier,Estimated forward FLOPs per token,BPB on 1048576 held-out targets
+Initial sweep (Figure 1),Full Looping,All layers,24,24,1.0,6064963584,0.7684234815
+Initial sweep (Figure 1),Random,All layers,24,24,1.0,6064963584,0.7598818523
+Initial sweep (Figure 1),Learned 42,All layers,24,24,1.0,6064963584,0.7603671558
+Initial sweep (Figure 1),Learned 42,Per pass,18,21,1.6,4602200064,0.7589825469
+Initial sweep (Figure 1),Random,Random draw 1,16,16,2.0,4076863488,0.7694171030
+Initial sweep (Figure 1),Random,Random draw 2,16,16,2.0,4076863488,0.7658291277
+Initial sweep (Figure 1),Random,Random draw 3,16,16,2.0,4076863488,0.7679231513
+Initial sweep (Figure 1),Random,Random draw 4,16,16,2.0,4076863488,0.7655955656
+Initial sweep (Figure 1),Random,Four random draws (mean),16,16,2.0,4076863488,0.7671912369
+Confirmation,Full Looping,All layers,24,24,1.0,6064963584,0.7616238631
+Confirmation,Random,All layers,24,24,1.0,6064963584,0.7530695595
+Confirmation,Random,Borrowed from Learned 42,18,21,1.6,4602200064,0.7570235716
+Confirmation,Learned 42,Per pass,16,16,2.0,4076863488,0.7534107330
+Confirmation,Learned 42,Shared mean,16,24,2.0,4152360960,0.7664451763
+Confirmation,Learned 42,Shared evenly spaced,16,8,2.0,4001366016,0.7862513910
+Confirmation,Learned 42,Shared mean (matched),16,16,2.0,4076863488,0.7667515429
+Confirmation,Learned 42,Shared evenly spaced (matched),16,16,2.0,4076863488,0.7828526287
+Confirmation,Learned 42,Per pass,18,21,1.6,4602200064,0.7521447955
+Confirmation,Learned 42,Shared mean,18,24,1.6,4630511616,0.7601958056
+Confirmation,Learned 42,Shared evenly spaced,18,24,1.6,4630511616,0.7737679194
+Confirmation,Learned 42,Shared mean (matched),18,20,1.6,4592762880,0.7610579797
+Confirmation,Learned 42,Shared evenly spaced (matched),18,20,1.6,4592762880,0.7737809940
+Confirmation,Learned 42,Per pass,20,21,1.3333333333333333,5080350720,0.7520068740
+Confirmation,Learned 42,Shared mean,20,24,1.3333333333333333,5108662272,0.7570480364
+Confirmation,Learned 42,Shared evenly spaced,20,24,1.3333333333333333,5108662272,0.7601522888
+Confirmation,Learned 42,Shared mean (matched),20,20,1.3333333333333333,5070913536,0.7572878911
+Confirmation,Learned 42,Shared evenly spaced (matched),20,20,1.3333333333333333,5070913536,0.7612696992
+Confirmation,Learned 42,All layers,24,24,1.0,6064963584,0.7536285594
+Confirmation,Learned 43,Per pass,16,17,2.0,4086300672,0.7534808323
+Confirmation,Learned 43,Shared mean,16,24,2.0,4152360960,0.7657186003
+Confirmation,Learned 43,Shared evenly spaced,16,8,2.0,4001366016,0.7885041804
+Confirmation,Learned 43,Shared mean (matched),16,16,2.0,4076863488,0.7669172846
+Confirmation,Learned 43,Shared evenly spaced (matched),16,16,2.0,4076863488,0.7829681464
+Confirmation,Learned 43,Per pass,18,20,1.6,4592762880,0.7516182346
+Confirmation,Learned 43,Shared mean,18,24,1.6,4630511616,0.7590934305
+Confirmation,Learned 43,Shared evenly spaced,18,24,1.6,4630511616,0.7729326962
+Confirmation,Learned 43,Shared mean (matched),18,20,1.6,4592762880,0.7604775032
+Confirmation,Learned 43,Shared evenly spaced (matched),18,20,1.6,4592762880,0.7740654168
+Confirmation,Learned 43,Per pass,20,22,1.3333333333333333,5089787904,0.7518471383
+Confirmation,Learned 43,Shared mean,20,24,1.3333333333333333,5108662272,0.7564691105
+Confirmation,Learned 43,Shared evenly spaced,20,24,1.3333333333333333,5108662272,0.7605437284
+Confirmation,Learned 43,Shared mean (matched),20,20,1.3333333333333333,5070913536,0.7568017765
+Confirmation,Learned 43,Shared evenly spaced (matched),20,20,1.3333333333333333,5070913536,0.7621785754
+Confirmation,Learned 43,All layers,24,24,1.0,6064963584,0.7539610746
+Confirmation,Learned 42,Rearrangement 1,18,21,1.6,4602200064,0.7610996076
+Confirmation,Learned 42,Rearrangement 2,18,21,1.6,4602200064,0.7591264336
+Confirmation,Learned 42,No scaling,18,21,1.0,4602200064,0.7696043167
+Confirmation,Learned 42,Borrowed from Learned 43,18,20,1.6,4592762880,0.7520369928
+Confirmation,Learned 43,Borrowed from Learned 42,18,21,1.6,4602200064,0.7517888600
+Confirmation,Learned 42,Random draw 1,18,21,1.0,4602200064,0.7826316906
+Confirmation,Learned 42,Random draw 2,18,21,1.0,4602200064,0.7795405593
+Confirmation,Learned 42,Random draw 3,18,21,1.0,4602200064,0.7788645842
+Confirmation,Learned 42,Random draw 4,18,21,1.0,4602200064,0.7802989456
+Confirmation,Learned 42,Four random draws (mean),18,21,1.0,4602200064,0.7803339449
+Confirmation,Learned 42,Random draw 1,18,21,1.6,4602200064,0.7612412609
+Confirmation,Learned 42,Random draw 2,18,21,1.6,4602200064,0.7594355254
+Confirmation,Learned 42,Random draw 3,18,21,1.6,4602200064,0.7598620647
+Confirmation,Learned 42,Random draw 4,18,21,1.6,4602200064,0.7600228110
+Confirmation,Learned 42,Four random draws (mean),18,21,1.6,4602200064,0.7601404155

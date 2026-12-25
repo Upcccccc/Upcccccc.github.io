@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which Layers Should a Looped Transformer Repeat? — Yuchen Liu</title>
+  <meta name="description" content="When a Transformer repeats the same layers, which calls can it skip? We compare selecting layers once with choosing them separately for each pass.">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=4">
+  <link rel="stylesheet" href="blog.css">
+  <script defer src="looping/data.js"></script>
+  <script defer src="looping/figures.js"></script>
+</head>
+<body class="paper" id="top">
+  <a class="skip" href="#article">Skip to article</a>
+  <header>
+    <a class="brand" href="../index.html"><img src="../assets/mark.svg" width="43" height="34" alt="">Yuchen Liu</a>
+    <nav class="sections" aria-label="Site"><a href="../index.html">Home</a><a href="index.html" aria-current="page">Blog</a></nav>
+  </header>
+  <main id="article">
+    <h1>Which Layers Should a Looped Transformer Repeat?</h1>
+    <div class="byline"><span><time datetime="2026-12-25">December 25, 2026</time> · Yuchen Liu, Muyu He, Xinming Li</span><a href="looping/results.csv" download>Results (CSV) ↓</a></div>
+    <div class="abstract">
+      <h2>Abstract</h2>
+      <p>A looped Transformer runs the same layers several times. Does a layer need to run on every pass? We trained a language model to rank layers separately for each of four passes. Running all 24 layers four times takes 96 layer calls per token. At inference, we reduced that number to 72 by skipping six layers per pass and scaling the updates from the middle layers we kept. The model skipped different layers on different passes, so each of the 24 layers still ran at least once. In two runs, this reduced estimated forward computation by about 24% and slightly improved next-token prediction compared with running the same model at full depth.</p>
+    </div>
+
+    <h2 id="introduction"><a href="#introduction">1</a> Introduction</h2>
+    <p>A Transformer can do more computation with the same number of parameters by applying its layers repeatedly (<a href="#universal">Dehghani et al., 2019</a>). Our model makes four passes through the same stack of 24 layers. The output of each pass becomes the input to the next. The model stores one copy of the weights, but it pays the cost of running each layer four times.</p>
+    <p>Can we skip some of those calls and still predict the next token as well? Our baseline, <em>Full Looping</em>, runs all 24 layers. We trained two other models to run the first four layers, eight of the 16 middle layers and the last four. <em>Random</em> sampled the middle layers uniformly. <em>Learned</em> adjusted the sampling probabilities separately for each pass.</p>
+    <p>At inference we could vary how many layers to keep. In Figure 1, Random keeps eight middle layers at random on each pass. Learned keeps the ten it ranked highest for that pass. Both models scale up the changes made by the middle layers they keep.</p>
+    <figure id="overview" aria-label="First validation sweep, seed 42">
+      <div class="controls" hidden>
+        <div role="group" aria-label="Inference setting">
+          <button data-mode="0" aria-pressed="true">Skip layers</button>
+          <button data-mode="1" aria-pressed="false">Run all 24</button>
+        </div>
+        <span>Validation BPB · lower is better</span>
+      </div>
+      <div class="score-grid" aria-live="polite">
+        <div class="score-row baseline" data-n="24" data-value="0.768423" data-full="0.768423">
+        <div class="score-name"><b>Full Looping</b><span>24 layers per pass</span></div>
+        <div class="track" aria-hidden="true"><i style="left:86.86235%"></i></div>
+        <b class="score-number">0.768423</b>
+      </div>
+<div class="score-row uniform" data-n="16" data-value="0.767191" data-full="0.759882">
+        <div class="score-name"><b>Random</b><span>16 layers per pass</span></div>
+        <div class="track" aria-hidden="true"><span class="spread" style="left:63.29638%;right:calc(100% - 95.14252%)" title="Range of four random draws: 0.765596 to 0.769417"></span><i style="left:76.59364%"></i></div>
+        <b class="score-number">0.767191</b>
+      </div>
+<div class="score-row ranked" data-n="18" data-value="0.758983" data-full="0.760367">
+        <div class="score-name"><b>Learned</b><span>18 layers per pass</span></div>
+        <div class="track" aria-hidden="true"><i style="left:8.18789%"></i></div>
+        <b class="score-number">0.758983</b>
+      </div>
+      </div>
+      <div class="score-axis" aria-hidden="true"><div><span>0.758</span><span>0.761</span><span>0.764</span><span>0.767</span><span>0.770</span></div></div>
+      <figcaption><b>Figure 1.</b> Validation loss in bits per byte (BPB) on the same text. All three models used the same estimated training budget and initialization seed. <span id="overview-note">The green dot shows the mean of four random selections with full-attention counts held fixed. The line spans their range. Three of the four beat Full Looping.</span> We tested the chosen depth again on fresh text in <a href="#inference">Section 3</a>.</figcaption>
+    </figure>
+    <p>With 18 layers per pass, Learned made 72 calls per token and achieved the lowest loss of the three settings. Random made 64 calls and narrowly beat Full Looping on average. These settings spend different amounts of compute at inference. When we restored all 96 calls, Random had a slight edge over Learned.</p>
+    <p><a href="#fan">LayerDrop</a> trains a Transformer with some layers missing so that it can run at a smaller depth at inference. In a looped model, we have another choice. We can skip a layer on one pass and keep it on the next.</p>
+    <p>Consider a layer near the start of the stack. On the first pass, only a few layers have processed its input. On the second, its input already reflects the work of the entire stack. Does the same layer help equally in both cases?</p>
+    <p>We tested this by moving layer calls between passes while holding the number of calls to each layer fixed. Both rearrangements hurt prediction.</p>
+
+    <h2 id="training"><a href="#training">2</a> Dropping layers during training</h2>
+    <p><strong>Training budget.</strong> Our language model has 780 million parameters. We call the model that runs all 24 layers on every pass <em>Full Looping</em>. We trained on <a href="https://huggingface.co/datasets/karpathy/climbmix-400b-shuffle">ClimbMix</a> with 1,048,576 tokens per step and a budget of approximately 3.91 × 10<sup>19</sup> floating-point operations (FLOPs) per run. Lower BPB means the model assigned higher probability to the held-out text.</p>
+    <p><strong>Random.</strong> On every pass, we kept the first four and last four layers and sampled eight of the 16 middle layers uniformly without replacement. We ran the selected layers in their original order. All tokens in a microbatch used the same selection. Since we kept half the middle layers, we doubled the change each one made to its input. For example, if a layer normally changes <em>x</em> to <em>x</em> + Δ, we used <em>x</em> + 2Δ.</p>
+    <p>Random ran 4 + 8 + 4 = 16 layers on each training pass. This cut the estimated cost per step by about a third. At the same batch size and compute budget, Random took 3,048 steps instead of 2,049 and processed 49% more tokens. The extra text could explain part of the gain in Table 1.</p>
+    <p><strong>Learned.</strong> We kept the same limit of eight middle layers per pass. We gave each middle layer one score per pass, for 4 × 16 = 64 trainable numbers. All scores started at zero. A higher score made a layer more likely to be drawn on that pass. The scores affected only the draw. We still doubled each selected middle layer’s update.</p>
+    <p>How could the model learn from a draw? We compared the prediction loss of each small batch of text with the average loss of the other batches in the same training step. When a batch did better than average, we encouraged the choices made on its four passes. We gave all four passes one signal because we observed only the final prediction loss.</p>
+    <details id="scores"><summary>How we trained the layer weights and the 64 scores</summary>
+      <p><strong>Layer weights.</strong> We backpropagated prediction loss through the layers that ran. If a layer ran on two passes, both calls contributed to the gradient of its shared weights. Skipping a layer on one pass left its input unchanged and contributed no weight gradient from that call.</p>
+      <p><strong>Selection scores.</strong> We drew eight middle layers without replacement on each pass. Each draw mixed a softmax over the remaining scores (90%) with a uniform distribution (10%). This gave even low-scoring layers a chance to run. We recorded the order of the draws and ran the layers in their original order.</p>
+      <p>We used <a href="#williams">REINFORCE</a> to adjust the scores. For each microbatch we computed the log probability of its 32 draws and multiplied it by the difference between its loss and the mean loss of the other microbatches. We held that difference fixed and differentiated the log probability with respect to the scores. Even a layer we skipped could receive a score gradient because its score affected the probability of drawing the other layers. We minimized the average of these products with Adam at a learning rate of 0.01.</p>
+    </details>
+    <p><strong>First evaluation.</strong> To compare training methods, we restored all 24 layers at their usual scale for all three models. This test saved no computation at inference.</p>
+    <figure>
+      <table><thead><tr><th>Training method</th><th>Steps</th><th>Tokens</th><th>BPB ↓</th></tr></thead>
+      <tbody>
+      <tr><th>Full Looping</th><td>2,049</td><td>2.15B</td><td>0.761624</td></tr>
+      <tr><th>Random</th><td>3,048</td><td>3.20B</td><td><b>0.753070</b></td></tr>
+      <tr><th>Learned</th><td>3,046</td><td>3.19B</td><td>0.753629</td></tr>
+      </tbody></table>
+      <figcaption><b>Table 1.</b> All three models run 24 layers per pass at evaluation. We use seed 42 and 1,048,576 fresh prediction targets. This sample differs from Figure 1. We use it for the remaining BPB comparisons unless otherwise indicated.</figcaption>
+    </figure>
+    <p><strong>Lower training loss did not carry over to full-depth validation.</strong> Over the final 500 steps common to both runs, Learned averaged 2.548 nats per token and Random averaged 2.562. Yet Random had lower validation BPB at all ten shared checks from step 2,550 through step 3,000 (Figure 2). We had learned which layers to sample and then ignored those preferences at validation. What would happen if we used the rankings we had just learned?</p>
+    <figure id="curves" class="enhanced" hidden>
+      <div class="key"><span><i class="random"></i>Random</span><span><i class="first"></i>Learned</span></div>
+      <div class="panels"><div><b>Training loss · nats per token</b><div id="train"></div></div><div><b>Full-depth validation · BPB</b><div id="val"></div></div></div>
+      <figcaption><b>Figure 2.</b> Training loss uses a trailing 50-step mean. The validation points come from the training logs at 50-step intervals. They use a different text sample from Table 1. Lower is better in both panels.</figcaption>
+    </figure>
+
+    <h2 id="inference"><a href="#inference">3</a> Using the rankings at inference</h2>
+    <p>Training gave us a ranking of all 16 middle layers on each pass. We had sampled eight of them during training. Once training finished, we could choose how many to keep without training again.</p>
+    <p>We tried keeping the highest-scoring 8, 10, 12 or all 16 middle layers on each pass. Adding the first four and last four gave us 16, 18, 20 or 24 layers per pass. We made these choices once before inference. Every input followed the same four selections, and we always ran the layers in their original order.</p>
+    <p>When we kept <em>k</em> middle layers, we multiplied the change each made to its input by 16/<em>k</em>. Keeping eight gave the training multiplier of 2. Keeping ten gave 1.6. The eight outer layers always ran at their usual scale.</p>
+    <p>We chose 18 layers per pass for the main comparison after the sweep in Figure 1. We repeated the test on the fresh sample from Table 1, then checked a second model initialization.</p>
+    <figure id="depth">
+      <div class="enhanced" hidden>
+        <div class="key"><span><i class="first"></i>Learned · seed 42</span><span><i class="second"></i>Learned · seed 43</span><span><i class="random"></i>Random · 24 layers</span></div>
+        <div class="axis-label">Validation BPB ↓</div><div id="sweep"></div>
+      </div>
+      <table class="compact"><thead><tr><th>Layers per pass</th><th>16</th><th>18</th><th>20</th><th>24</th></tr></thead>
+      <tbody><tr><th>Seed 42</th><td>0.753411</td><td>0.752145</td><td><b>0.752007</b></td><td>0.753629</td></tr>
+      <tr><th>Seed 43</th><td>0.753481</td><td><b>0.751618</b></td><td>0.751847</td><td>0.753961</td></tr></tbody></table>
+      <figcaption><b>Figure 3.</b> Validation BPB as we vary how many layers Learned runs on each pass. The dashed line shows one separately trained Random model running all 24 layers (0.753070 BPB). We changed the initial weights between Learned runs and kept the data and sampling seed fixed.</figcaption>
+    </figure>
+    <p><strong>Both runs improved at 18 layers.</strong> In each run, the same model predicted the text better at 18 layers per pass than at 24. The lowest BPB came at 20 layers in the first run and 18 in the second. Both runs beat Random at 18 and 20 layers. At 16 the advantage over Random disappeared.</p>
+    <p><strong>Which layers did we skip?</strong> At 18 layers per pass, we ran the first four, the ten highest-ranked middle layers for that pass and the last four. Each pass skipped six layers. Across the four passes, every layer ran at least once (Figure 4).</p>
+    <figure id="paths">
+      <div class="controls" hidden>
+        <div role="group" aria-label="Initialization"><button aria-pressed="true" data-seed="42">Seed 42</button><button aria-pressed="false" data-seed="43">Seed 43</button></div>
+        <label>Layers per pass <select aria-label="Layers per pass"><option>16</option><option selected>18</option><option>20</option><option>24</option></select></label>
+      </div>
+      <div class="map" role="group" aria-label="Layer use by pass"></div>
+      <div class="key" hidden><span><i class="outer"></i>Always kept</span><span><i class="kept"></i>Selected</span><span><i></i>Skipped</span></div>
+      <div class="readout" aria-live="polite"></div>
+      <noscript><p>Middle layers by pass for seed 42 at 18 layers per pass</p><ol><li>5, 6, 7, 8, 9, 12, 13, 14, 16, 17</li><li>5, 6, 8, 10, 12, 14, 16, 17, 19, 20</li><li>6, 9, 10, 11, 12, 14, 15, 16, 18, 20</li><li>8, 11, 13, 14, 15, 16, 17, 18, 19, 20</li></ol></noscript>
+      <figcaption><b>Figure 4.</b> Each column is one layer. Each row shows which layers ran on that pass, from left to right. At 18 layers per pass, each row has six gaps. Every column has at least one filled square.</figcaption>
+    </figure>
+    <p>Read down the column for layer 7. Both models ran it only on the first pass. Layer 14 ran on all four. The two runs agreed on 39 of the 40 middle-layer choices. Only the second pass differed. Seed 42 kept layer 20 where seed 43 kept layer 13. Swapping the choices between runs still gave lower BPB than full depth in both runs (0.752037 and 0.751789).</p>
+    <p><strong>Could the multiplier alone explain the improvement?</strong> On the first Learned model we tried four random alternatives at 18 layers per pass. Every fourth layer attends to the full sequence. The others use a shorter window. To hold the estimated cost fixed, we matched the number of full-attention layers on each pass. We tested each selection with and without the multiplier.</p>
+    <figure><table><thead><tr><th>Middle layers kept</th><th>×1.0</th><th>×1.6</th></tr></thead>
+    <tbody><tr><th>Highest scores per pass</th><td>0.769604</td><td><b>0.752145</b></td></tr>
+    <tr><th>Four random draws (mean)</th><td>0.780334</td><td>0.760140</td></tr></tbody></table>
+    <figcaption><b>Table 2.</b> Validation BPB on one Learned model (seed 42). We used the same layer choices in both columns. The random draws here change only which layers this model runs at inference.</figcaption></figure>
+    <p>Only the learned choices with the 1.6 multiplier beat full depth. Even the best of the four random draws at that scale scored 0.759436 BPB.</p>
+    <p><strong>Do the choices transfer?</strong> We tried the same layers and multiplier on the separately trained Random model. Its BPB rose from 0.753070 to 0.757024.</p>
+
+    <h2 id="timing"><a href="#timing">4</a> Does it matter which pass runs a layer?</h2>
+    <p>Could we choose ten middle layers once and repeat those exact ten on all four passes? We averaged each layer’s scores across passes and kept the ten highest averages. We also tried ten evenly spaced middle layers. With the eight outer layers included, each method ran 18 layers per pass. We kept the model weights fixed. Both shared choices increased loss (Table 3).</p>
+    <figure id="shared">
+      <div class="controls" hidden><label>Layers per pass <select><option>16</option><option selected>18</option><option>20</option></select></label><label><input type="checkbox"> Match full-attention calls</label></div>
+      <table><thead><tr><th>Layer choice</th><th>Seed 42</th><th>Seed 43</th></tr></thead>
+      <tbody><tr><th>Separate for each pass</th><td><b>0.752145</b></td><td><b>0.751618</b></td></tr>
+      <tr><th>Shared by mean score</th><td>0.760196</td><td>0.759093</td></tr>
+      <tr><th>Shared, evenly spaced</th><td>0.773768</td><td>0.772933</td></tr></tbody></table>
+      <figcaption><b>Table 3.</b> Validation BPB for three ways to select layers from the same trained model. <span id="cost">At 18 layers per pass, the two shared selections each make 24 full-attention calls. Choosing separately gives 21 and 20.</span></figcaption>
+    </figure>
+    <p>We repeated the comparison with the number of full-attention calls matched as closely as possible. Choosing separately still gave lower BPB at 16, 18 and 20 layers per pass in both runs.</p>
+    <p><strong>Could the difference come from using all 24 layers?</strong> Repeating the same 18 layers leaves six out entirely. Choosing 18 separately on each pass uses all 24 across the four passes in both runs. We therefore rearranged the first run’s choices twice. Each layer ran exactly as often as before. Each pass kept the same number of full-attention layers.</p>
+    <figure id="move">
+      <div class="controls" hidden><div role="group" aria-label="Rearrange the passes"><button aria-pressed="true" data-arr="0">Original</button><button aria-pressed="false" data-arr="1">Rearrange 1</button><button aria-pressed="false" data-arr="2">Rearrange 2</button></div><b id="moved-score"></b></div>
+      <div class="map" role="group" aria-label="Middle layers rearranged by pass"></div>
+      <div class="key" hidden><span><i class="kept"></i>Kept</span><span><i class="added"></i>Added</span><span><i class="removed"></i>Removed</span></div>
+      <figcaption><b>Figure 5.</b> The 16 middle layers of the first run. Moving layer 7 from the first pass to the second or third was one of several changes. BPB rose from 0.752145 to 0.761100 and 0.759126.</figcaption>
+    </figure>
+    <p>Both rearrangements hurt prediction. Each still ran layer 7 once and layer 14 four times. Which pass used a layer mattered in these tests. Since several layers moved together, we cannot attribute the difference to layer 7 alone.</p>
+
+    <h2 id="speed"><a href="#speed">5</a> Decoding speed and accuracy</h2>
+    <p>Going from 96 to 72 layer calls reduced estimated forward FLOPs per token by 24.1% in the first run. We measured decoding speed on one H100 NVL using five 512-token prompts. For each prompt we generated 32 tokens greedily with a key-value cache and batch size one.</p>
+    <figure>
+      <table><thead><tr><th>Measurement</th><th>24 layers</th><th>18 layers</th></tr></thead>
+      <tbody>
+      <tr><th>Median tokens/s after prefill</th><td>25.4</td><td>34.1</td></tr>
+      <tr><th>HellaSwag</th><td>472 / 1,024</td><td>481 / 1,024</td></tr>
+      <tr><th>PIQA</th><td>733 / 1,024</td><td>731 / 1,024</td></tr>
+      <tr><th>ARC-Easy</th><td>356 / 570</td><td>349 / 570</td></tr>
+      </tbody></table>
+      <figcaption><b>Table 4.</b> The same Learned checkpoint at two inference depths. We report correct answers out of the questions evaluated, using answer scores normalized by length.</figcaption>
+    </figure>
+    <p>Decoding was faster in this short test. Accuracy was mixed. The model answered nine more questions correctly on HellaSwag and fewer on both PIQA and ARC-Easy.</p>
+
+    <h2 id="discussion"><a href="#discussion">6</a> Discussion</h2>
+    <p>In our model, skipping a layer on one pass still leaves three opportunities to use it. Both runs used all 24 layers in 72 calls. Choosing layers separately for each pass and multiplying the selected middle layers’ updates by 1.6 slightly improved next-token prediction at a lower estimated cost.</p>
+    <p>We tested the shared choices on models trained with separate scores for each pass. These comparisons tell us how well those trained models tolerate a change in which layers they run. They leave open how well a model would perform if it learned one shared ranking from the start.</p>
+    <h2 id="references">References</h2>
+    <ol class="refs">
+      <li id="universal">Mostafa Dehghani, Stephan Gouws, Oriol Vinyals, Jakob Uszkoreit and Łukasz Kaiser (2019). <a href="https://arxiv.org/abs/1807.03819">Universal Transformers.</a> ICLR.</li>
+      <li id="fan">Angela Fan, Edouard Grave and Armand Joulin (2020). <a href="https://arxiv.org/pdf/1909.11556#page=4">Reducing Transformer Depth on Demand with Structured Dropout.</a> ICLR.</li>
+      <li id="williams">Ronald J. Williams (1992). <a href="https://doi.org/10.1007/BF00992696">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning.</a> Machine Learning.</li>
+    </ol>
+  </main>
+  <footer><a href="index.html">← All posts</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
