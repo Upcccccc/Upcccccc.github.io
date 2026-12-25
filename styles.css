@@ -23,8 +23,9 @@
 }
 * { box-sizing: border-box; }
 [hidden], .symbols { display: none !important; }
-html { scroll-padding-top: 26px; background: #fff; }
+html { scrollbar-gutter: stable; scroll-padding-top: 26px; background: #fff; }
 body {
+  --content-gap: 82px;
   margin: 0 auto;
   width: min(1050px, 86%);
   color: var(--ink);
@@ -78,7 +79,7 @@ nav a, footer a { min-height: 42px; justify-content: center; gap: 7px; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 82px 0 69px;
+  margin: var(--content-gap) 0 69px;
 }
 .intro p {
   color: var(--text);
@@ -114,13 +115,13 @@ article {
   grid-row: span 3;
   row-gap: 17px;
 }
-.paper { display: block; }
+a.paper { display: block; }
 .venue, .more p, .dates { font-size: 14px; color: var(--muted); }
 .venue { gap: .34em; margin-bottom: 11px; }
 .venue svg { margin-left: auto; }
 .venue strong { color: var(--blue); font-weight: 600; }
 .venue, .more p { letter-spacing: -.01em; }
-.paper h3 { font-size: clamp(25px, 2.45vw, 31px); text-wrap: pretty; }
+a.paper h3 { font-size: clamp(25px, 2.45vw, 31px); text-wrap: pretty; }
 .figure {
   position: relative;
   display: block;
@@ -177,10 +178,12 @@ dialog a { display: inline-flex; align-items: center; gap: 6px; color: var(--blu
   .resume:hover, dialog a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .figure:hover { border-color: #95a9bf; }
   .figure:hover svg { color: var(--blue); }
-  .more a:hover svg, .repos a:hover svg, .paper:hover svg { transform: translate(2px, -2px); }
+  .more a:hover svg, .repos a:hover svg, a.paper:hover svg { transform: translate(2px, -2px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }
   a, button, summary, svg { transition: color .18s, transform .18s, border-color .18s; }
 }
 @media (max-width: 1050px) {
@@ -188,7 +191,8 @@ dialog a { display: inline-flex; align-items: center; gap: 6px; color: var(--blu
   .sections { gap: 18px; }
   .profiles { gap: 1px; }
   .profiles .scholar, .profiles .resume { margin-left: 8px; }
-  .intro { margin: 64px 0 54px; }
+  body { --content-gap: 64px; }
+  .intro { margin-bottom: 54px; }
   summary { gap: 14px; }
 }
 @media (max-width: 920px) {
@@ -208,12 +212,13 @@ dialog a { display: inline-flex; align-items: center; gap: 6px; color: var(--blu
   .scholar span { display: inline; }
   .profiles .scholar { margin-left: 6px; }
   .profiles .resume { margin-left: 14px; }
-  .intro { margin: 36px 0 40px; }
+  body { --content-gap: 36px; }
+  .intro { margin-bottom: 40px; }
   .intro p { font-size: 16px; }
   h1 { font-size: 64px; }
   .featured, .repos { grid-template-columns: 1fr; gap: 36px; }
   article { grid-template-rows: auto; grid-row: auto; gap: 14px; }
-  .paper h3 { font-size: 28px; }
+  a.paper h3 { font-size: 28px; }
   .figure { width: 100%; }
   .repos { gap: 24px; }
   .repos a { gap: 4px; }
