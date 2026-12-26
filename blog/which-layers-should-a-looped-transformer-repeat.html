@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Which Layers Should a Looped Transformer Repeat? — Yuchen Liu</title>
   <meta name="description" content="When a Transformer repeats the same layers, which calls can it skip? We compare selecting layers once with choosing them separately for each pass.">
+  <link rel="canonical" href="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://upcccccc.github.io/blog/which-layers-should-a-looped-transformer-repeat.html">
+  <meta property="og:title" content="Which Layers Should a Looped Transformer Repeat?">
+  <meta property="og:description" content="Our 780M looped Transformer used all 24 layers in 72 calls instead of 96. Choosing layers separately for each pass reduced validation loss in two runs compared with running the same models at full depth.">
+  <meta property="og:image" content="https://upcccccc.github.io/blog/looping/layer-selection-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="The model runs 18 of 24 layers on each of four passes, skipping different layers on each pass. During the final 15% of training, full-depth validation loss was lower for both Random and Learned than for Full Looping.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@YuchenL52766559">
+  <meta name="twitter:title" content="Which Layers Should a Looped Transformer Repeat?">
+  <meta name="twitter:description" content="Our 780M looped Transformer used all 24 layers in 72 calls instead of 96. Choosing layers separately for each pass reduced validation loss in two runs compared with running the same models at full depth.">
+  <meta name="twitter:image" content="https://upcccccc.github.io/blog/looping/layer-selection-card.png">
+  <meta name="twitter:image:alt" content="The model runs 18 of 24 layers on each of four passes, skipping different layers on each pass. During the final 15% of training, full-depth validation loss was lower for both Random and Learned than for Full Looping.">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,7 +65,7 @@
     <div class="byline"><span><time datetime="2026-12-25">December 25, 2026</time> · Yuchen Liu, Muyu He, Xinming Li</span><a href="looping/results.csv" download>Results (CSV) ↓</a></div>
     <div class="abstract">
       <h2>Abstract</h2>
-      <p>A looped Transformer runs the same layers several times. Does a layer need to run on every pass? We trained a language model to rank layers separately for each of four passes. Running all 24 layers four times takes 96 layer calls per token. At inference, we reduced that number to 72 by skipping six layers per pass and scaling the updates from the middle layers we kept. The model skipped different layers on different passes, so each of the 24 layers still ran at least once. In two runs, this reduced estimated forward computation by about 24% and slightly improved next-token prediction compared with running the same model at full depth.</p>
+      <p>A looped Transformer runs the same layers several times. Does a layer need to run on every pass? We trained a language model to rank layers separately for each of four passes. Running all 24 layers four times takes 96 layer calls per token. At inference, we reduced that number to 72 by skipping six layers per pass and scaling the updates from the middle layers we kept. The model skipped different layers on different passes, so each of the 24 layers still ran at least once. In two runs, this reduced estimated forward FLOPs per token by about 24% and lowered validation loss compared with running the same model at full depth.</p>
     </div>
 
     <h2 id="introduction"><a href="#introduction">1</a> Introduction</h2>
@@ -195,7 +211,7 @@
     <p>Decoding was faster in this short test. Accuracy was mixed. The model answered nine more questions correctly on HellaSwag and fewer on both PIQA and ARC-Easy.</p>
 
     <h2 id="discussion"><a href="#discussion">7</a> Discussion</h2>
-    <p>In our model, skipping a layer on one pass still leaves three opportunities to use it. Both runs used all 24 layers in 72 calls. Choosing layers separately for each pass and multiplying the selected middle layers’ updates by 1.6 slightly improved next-token prediction at a lower estimated cost.</p>
+    <p>In our model, skipping a layer on one pass still leaves three opportunities to use it. Both runs used all 24 layers in 72 calls. Choosing layers separately for each pass and multiplying the selected middle layers’ updates by 1.6 lowered validation loss and reduced the estimated cost of inference.</p>
     <p>We tested the shared choices on models trained with separate scores for each pass. These comparisons tell us how well those trained models tolerate a change in which layers they run. They leave open how well a model would perform if it learned one shared ranking from the start.</p>
     <h2 id="references">References</h2>
     <ol class="refs">
